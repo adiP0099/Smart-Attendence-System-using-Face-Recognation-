@@ -1,0 +1,8 @@
+Flask
+Flask-Cors
+pymongo
+numpy
+opencv-python-headless
+ultralytics
+deepface
+tensorflow

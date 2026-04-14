@@ -1,0 +1,48 @@
+# Node modules
+frontend/node_modules/
+
+# Python virtual environments
+backend/venv/
+backend/env/
+backend/.venv/
+frontend/venv/
+frontend/env/
+frontend/.venv/
+
+# YOLO model files
+backend/*.pt
+backend/*.weights
+backend/*.onnx
+backend/*.cfg
+backend/*.json
+backend/*.pb
+frontend/*.pt
+frontend/*.weights
+frontend/*.onnx
+frontend/*.cfg
+frontend/*.json
+frontend/*.pb
+
+# Python cache and build artifacts
+**/__pycache__/
+**/*.py[cod]
+**/*.pyo
+**/*.pyd
+
+# Environment files
+*.env
+backend/*.env
+frontend/*.env
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Vite / build artifacts
+frontend/dist/
+
+# Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*

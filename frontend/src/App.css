@@ -1,0 +1,369 @@
+/* --- Global Styles & Variables --- */
+:root {
+  --primary-color: #007bff;
+  --primary-hover: #0056b3;
+  --secondary-color: #6c757d;
+  --background-color: #f8f9fa;
+  --content-background: #ffffff;
+  --border-color: #dee2e6;
+  --text-color: #212529;
+  --text-light: #f8f9fa;
+  --status-present: #28a745;
+  --status-absent: #dc3545;
+  --font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  --border-radius: 8px;
+  --box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+  
+  /* Nice colors for icons */
+  --color-camera: #007bff;
+  --color-sheets: #28a745;
+  --color-add-face: #fd7e14;
+  --color-settings: #6c757d;
+}
+
+body {
+  font-family: var(--font-family);
+  margin: 0;
+  background-color: var(--background-color);
+  color: var(--text-color);
+}
+
+/* --- App Layout (MODIFIED) --- */
+.App {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+/* Header is simpler now */
+.app-header {
+  background-color: var(--content-background);
+  padding: 1.5rem 2rem;
+  color: var(--text-color);
+  border-bottom: 1px solid var(--border-color);
+  box-shadow: var(--box-shadow);
+  text-align: center; /* Center the title */
+}
+
+.app-header h1 {
+  margin: 0;
+  font-size: 1.75rem;
+  color: var(--primary-color);
+}
+
+/* REMOVED .app-header nav styles */
+
+/* REMOVED .content styles (replaced by app-body) */
+
+/* --- Card Component (for content inside main, UNCHANGED) --- */
+.card {
+  background: var(--content-background);
+  border-radius: var(--border-radius);
+  box-shadow: var(--box-shadow);
+  padding: 1.5rem 2rem;
+  margin-bottom: 2rem;
+}
+
+.card h2 {
+  margin-top: 0;
+  border-bottom: 1px solid var(--border-color);
+  padding-bottom: 0.75rem;
+}
+
+/* --- Buttons (UNCHANGED) --- */
+button,
+.button {
+  padding: 0.75rem 1.25rem;
+  font-size: 1rem;
+  font-weight: 500;
+  cursor: pointer;
+  border: none;
+  border-radius: var(--border-radius);
+  background-color: var(--secondary-color);
+  color: var(--text-light);
+  transition: background-color 0.2s ease;
+}
+
+button:hover,
+.button:hover {
+  background-color: #5a6268;
+}
+
+button:disabled {
+  background-color: #ccc;
+  cursor: not-allowed;
+}
+
+/* REMOVED nav button styles */
+
+button.primary,
+.button.primary {
+  background-color: var(--primary-color);
+  color: var(--text-light);
+}
+button.primary:hover {
+  background-color: var(--primary-hover);
+}
+
+/* --- Form Elements (UNCHANGED) --- */
+input[type="text"],
+input[type="number"],
+input[type="date"] {
+  padding: 0.75rem;
+  font-size: 1rem;
+  border-radius: var(--border-radius);
+  border: 1px solid var(--border-color);
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 400px;
+}
+
+.form-group {
+  margin-bottom: 1.5rem;
+}
+
+.form-group label {
+  display: block;
+  font-weight: 500;
+  margin-bottom: 0.5rem;
+}
+
+.form-group p {
+  font-size: 0.9rem;
+  color: var(--secondary-color);
+  margin: 0.5rem 0 0 0;
+}
+
+/* --- Camera & AddFace Components (UNCHANGED) --- */
+.camera-container,
+.add-face-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.video-wrapper {
+  position: relative;
+  width: 640px;
+  max-width: 100%;
+  border-radius: var(--border-radius);
+  overflow: hidden;
+  box-shadow: var(--box-shadow);
+}
+
+.video-wrapper2 {
+  position: relative;
+  width: 350px;
+  max-width: 80%;
+  border-radius: var(--border-radius);
+  overflow: hidden;
+  box-shadow: var(--box-shadow);
+}
+
+video {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.timer-overlay {
+  position: absolute;
+  top: 1rem;
+  left: 1rem;
+  background-color: rgba(0, 0, 0, 0.7);
+  color: white;
+  padding: 0.5rem 1rem;
+  border-radius: var(--border-radius);
+  font-size: 1.25rem;
+  font-weight: bold;
+  font-family: monospace;
+}
+
+.capture-gallery {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  justify-content: center;
+}
+
+.capture-gallery img {
+  width: 128px;
+  height: 96px;
+  object-fit: cover;
+  border-radius: var(--border-radius);
+  border: 2px solid var(--border-color);
+}
+
+/* --- Attendance Sheet (Table) (UNCHANGED) --- */
+.sheet-controls {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+  margin-bottom: 1.5rem;
+}
+
+.sheet-controls label {
+  font-weight: 500;
+}
+
+.table-wrapper {
+  overflow-x: auto;
+  border: 1px solid var(--border-color);
+  border-radius: var(--border-radius);
+  box-shadow: var(--box-shadow);
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  white-space: nowrap;
+}
+
+th, td {
+  border-bottom: 1px solid var(--border-color);
+  padding: 1rem;
+  text-align: left;
+}
+
+th {
+  background-color: var(--background-color);
+  font-weight: 600;
+  position: sticky;
+  top: 0;
+}
+
+th:first-child,
+td:first-child {
+  position: sticky;
+  left: 0;
+  background-color: var(--content-background);
+  z-index: 1;
+}
+th:first-child {
+  z-index: 2;
+  background-color: var(--background-color);
+}
+
+tr:last-child td {
+  border-bottom: none;
+}
+
+tr:hover {
+  background-color: #f1f3f5;
+}
+
+td.status-cell {
+  text-align: center;
+  font-weight: bold;
+}
+
+.status-present {
+  color: var(--status-present);
+}
+
+.status-absent {
+  color: var(--status-absent);
+}
+
+/* --- Camera/Stop Buttons (UNCHANGED) --- */
+.camera-controls {
+  display: flex;
+  justify-content: center;
+  margin-top: 1rem;
+}
+
+.button.danger {
+  background-color: var(--status-absent);
+  color: var(--text-light);
+}
+.button.danger:hover {
+  background-color: #c82333;
+}
+
+/* ======================================= */
+/* --- NEW LAYOUT STYLES --- */
+/* ======================================= */
+
+/* This is the main 2-column container */
+.app-body {
+  display: flex;
+  flex-direction: row-reverse;
+  flex-grow: 1; /* Fills the rest of the viewport height */
+  padding: 2rem;
+  gap: 2rem;
+  align-items: flex-start; /* Aligns both columns to the top */
+}
+
+/* 1. The Left Navigation Column (30%) */
+.app-nav-grid {
+  flex-basis: 30%;
+  flex-shrink: 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr; /* 2x2 Grid */
+  grid-template-rows: auto auto; /* 2x2 Grid */
+  gap: 1.5rem;
+}
+
+/* 2. The Main Content Column (70%) */
+.app-main-content {
+  flex-basis: 70%;
+  flex-grow: 1;
+  background-color: var(--content-background);
+  border-radius: var(--border-radius);
+  box-shadow: var(--box-shadow);
+  padding: 2rem 2.5rem; /* More padding for main content */
+  overflow-y: auto; /* Allows content to scroll if it's tall */
+}
+
+/* --- Styles for the new Nav Cards --- */
+
+.nav-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--content-background);
+  border: 1px solid var(--border-color);
+  color: var(--text-color);
+  padding: 1.5rem;
+  font-size: 1.1rem;
+  font-weight: 600;
+  border-radius: var(--border-radius);
+  box-shadow: var(--box-shadow);
+  cursor: pointer;
+  text-align: center;
+  min-height: 300px;
+  transition: all 0.2s ease-in-out;
+}
+
+.nav-card-icon {
+  font-size: 2.5rem;
+  margin-bottom: 0.75rem;
+  transition: color 0.2s ease-in-out;
+}
+
+/* Individual Icon Colors */
+.nav-card.camera .nav-card-icon { color: var(--color-camera); }
+.nav-card.sheets .nav-card-icon { color: var(--color-sheets); }
+.nav-card.add-face .nav-card-icon { color: var(--color-add-face); }
+.nav-card.settings .nav-card-icon { color: var(--color-settings); }
+
+/* Hover state */
+.nav-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+  border-color: var(--primary-color);
+}
+
+/* Active state */
+.nav-card.active {
+  background-color: var(--primary-color);
+  color: var(--text-light);
+  border-color: var(--primary-color);
+}
+
+/* Make icon white when active */
+.nav-card.active .nav-card-icon {
+  color: var(--text-light);
+}
